@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamer — Crea videos, juegos y más con las mejores IAs gratis</title>
+  <meta name="description" content="Estudio de IA 100% gratis sin registro: crea vídeos ilimitados, genera juegos HTML al instante, imágenes y chat. Más el mejor directorio de IAs gratuitas (vídeo, juegos, imágenes, música)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <header class="topbar">
+    <a class="logo" href="#inicio" data-target="inicio">
+      <span class="logo-icon">🎮</span>
+      <span class="logo-text">GAMER<em>.ia</em></span>
+    </a>
+    <nav class="nav" id="main-nav">
+      <button data-target="video" class="nav-btn">🎬 Vídeos</button>
+      <button data-target="juegos" class="nav-btn">🎮 Juegos</button>
+      <button data-target="imagenes" class="nav-btn">🖼️ Imágenes</button>
+      <button data-target="chat" class="nav-btn">💬 Chat</button>
+      <button data-target="directorio" class="nav-btn">📚 Directorio</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="api-badge" id="api-badge" title="Modo de la API de IA">🟢 sin clave</span>
+      <button class="icon-btn" id="btn-settings" title="Ajustes (clave API opcional)">⚙️</button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" title="Menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INICIO ============ -->
+    <section class="section hero" id="inicio">
+      <div class="hero-badge">✨ 100% gratis · sin registro · sin créditos</div>
+      <h1 class="hero-title">Crea <span class="grad">vídeos, juegos</span><br />y más con las <span class="grad-alt">mejores IAs gratis</span></h1>
+      <p class="hero-sub">
+        Un estudio completo que funciona en tu navegador con IA gratuita: genera un vídeo escena por escena y descárgalo,
+        inventa juegos HTML jugables al instante, haz imágenes y habla con una IA. Sin límite de creaciones.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-target="video">🎬 Crear un vídeo</button>
+        <button class="btn btn-ghost" data-target="juegos">🎮 Crear un juego</button>
+        <button class="btn btn-ghost" data-target="directorio">📚 Ver las mejores IAs</button>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="hc-icon">🎬</div>
+          <h3>Vídeos sin límite</h3>
+          <p>La IA escribe el guion, dibuja cada escena y tú exportas el vídeo final (WebM). Sube tus fotos para ir al instante.</p>
+        </div>
+        <div class="hero-card">
+          <div class="hc-icon">🎮</div>
+          <h3>Juegos al instante</h3>
+          <p>Describe una idea y la IA devuelve un juego HTML completo: se juega aquí mismo y se descarga como archivo.</p>
+        </div>
+        <div class="hero-card">
+          <div class="hc-icon">📚</div>
+          <h3>Directorio curado</h3>
+          <p>Las mejores IAs gratuitas de 2026 para vídeo (Kling, Flow, Dreamina…), imágenes, música y juegos, con sus límites reales.</p>
+        </div>
+      </div>
+      <p class="hero-note">
+        ⚡ La IA gratuita de Pollinations espacia las peticiones (~1 imagen cada 45 s y ~100 textos al día por IP).
+        La web las encola sola y te avisa; con una <b>clave gratis opcional</b> (⚙️) todo va mucho más rápido.
+      </p>
+    </section>
+
+    <!-- ============ VÍDEO ============ -->
+    <section class="section" id="video" hidden>
+      <div class="section-head">
+        <h2>🎬 Estudio de vídeo con IA</h2>
+        <p>La IA transforma tu idea en escenas, dibuja cada plano y tú exportas un vídeo real. <b>Sin límite de vídeos.</b></p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Controles -->
+        <div class="panel">
+          <label class="field">
+            <span>💡 Idea del vídeo</span>
+            <textarea id="v-idea" rows="3" placeholder="Ej: Un gato cibernético recorre una ciudad neón bajo la lluvia, en plan cinematográfico"></textarea>
+          </label>
+
+          <div class="row">
+            <label class="field half">
+              <span>🎞️ Título (opcional, se dibuja al inicio)</span>
+              <input type="text" id="v-titulo" placeholder="NEON DREAMS" maxlength="40" />
+            </label>
+            <label class="field half">
+              <span>🎨 Estilo</span>
+              <select id="v-estilo">
+                <option value="cine cinematográfico, iluminación dramática, 35mm">🎬 Cine</option>
+                <option value="anime style, cel shading, vibrant colors">🌸 Anime</option>
+                <option value="pixel art, 16-bit, retro videojuego">👾 Pixel art</option>
+                <option value="3D render, octane, soft lighting">🧊 3D render</option>
+                <option value="acuarela, ilustración delicada">🎨 Acuarela</option>
+                <option value="fotorrealista, alta definición, detalle">📷 Fotorrealista</option>
+                <option value="synthwave retrowave, años 80, neón">🕹️ Retro 80s</option>
+                <option value="cómic book, tinta, líneas dinámicas">💥 Cómic</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field half">
+              <span>📐 Formato</span>
+              <select id="v-formato">
+                <option value="16:9"> widescreen 16:9</option>
+                <option value="9:16"> vertical 9:16</option>
+                <option value="1:1"> cuadrado 1:1</option>
+              </select>
+            </label>
+            <label class="field half">
+              <span>⏱️ Segundos por escena: <b id="v-dur-val">3</b></span>
+              <input type="range" id="v-dur" min="2" max="6" step="1" value="3" />
+            </label>
+            <label class="field half">
+              <span>🎞️ Nº de escenas</span>
+              <input type="number" id="v-count" min="2" max="8" step="1" value="4" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>📝 Escenas — una por línea (la IA puede rellenarlas)</span>
+            <textarea id="v-escenas" rows="5" placeholder="Plano general de la ciudad neón bajo la lluvia…&#10;Primer plano del gato cibernético parpadeando…&#10;El gato salta entre tejados en slow motion…"></textarea>
+          </label>
+
+          <div class="row checks">
+            <label class="check"><input type="checkbox" id="v-crop" checked /> Recortar marca de agua</label>
+            <label class="check"><input type="checkbox" id="v-safe" /> Contenido seguro</label>
+          </div>
+
+          <label class="field">
+            <span>🎵 Música / audio propio (opcional)</span>
+            <input type="file" id="v-audio" accept="audio/*" />
+          </label>
+
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="v-guion">✨ Crear guion con IA</button>
+            <button class="btn btn-primary" id="v-gen">🖼️ Generar imágenes</button>
+          </div>
+          <div class="btn-row">
+            <label class="btn btn-ghost file-btn">📁 Subir mis imágenes
+              <input type="file" id="v-upload" accept="image/*" multiple hidden />
+            </label>
+            <button class="btn btn-ghost" id="v-play" disabled>▶ Vista previa</button>
+            <button class="btn btn-record" id="v-record" disabled>⏺ Grabar vídeo</button>
+          </div>
+
+          <div class="status" id="v-status">Empieza por escribir tu idea y pulsa «Crear guion con IA» (o escribe las escenas a mano).</div>
+          <div class="hint" id="v-eta"></div>
+
+          <div class="scene-list" id="v-scenes"></div>
+        </div>
+
+        <!-- Previsualización -->
+        <div class="panel preview-panel">
+          <div class="canvas-wrap">
+            <canvas id="v-canvas" width="1024" height="576"></canvas>
+            <div class="canvas-overlay" id="v-overlay">🖼️ Aquí aparecerá tu vídeo</div>
+          </div>
+          <div class="videos-head">⬇ Mis vídeos <span class="muted">(se guardan solo en esta sesión)</span></div>
+          <div class="videos-list" id="v-videos">
+            <div class="empty">Todavía no has grabado ningún vídeo.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JUEGOS ============ -->
+    <section class="section" id="juegos" hidden>
+      <div class="section-head">
+        <h2>🎮 Generador de juegos con IA</h2>
+        <p>Describe tu juego y la IA devuelve un <b>archivo HTML completo</b>: se juega aquí mismo y puedes descargarlo o compartirlo.</p>
+      </div>
+
+      <div class="studio-grid games-grid">
+        <div class="panel">
+          <label class="field">
+            <span>💡 ¿Qué juego quieres?</span>
+            <textarea id="g-idea" rows="3" placeholder="Ej: Un gato esquiva pizzas que caen desde el cielo en el espacio"></textarea>
+          </label>
+          <div class="chips" id="g-chips">
+            <button class="chip" data-fill="Una serpiente neón que crece al comer estrellas, con obstáculos">🐍 Serpiente</button>
+            <button class="chip" data-fill="Pong clásico contra la IA, con puntuación a 7 puntos">🏓 Pong</button>
+            <button class="chip" data-fill="Un astronauta salta entre plataformas flotantes evitando agujeros negros">🚀 Plataformas</button>
+            <button class="chip" data-fill="Piloto una nave espacial esquivando asteroides y disparando">☄️ Naves</button>
+            <button class="chip" data-fill="Puzzle de memoria con símbolos gamer: encuentra todas las parejas">🧠 Memoria</button>
+            <button class="chip" data-fill="Un corredor infinito por una autopista futurista esquivando coches">🏎️ Runner</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="g-create">⚙️ Crear juego</button>
+            <button class="btn btn-ghost" id="g-demo-snake" title="Juego de ejemplo sin IA">🐍 Demo: Serpiente</button>
+            <button class="btn btn-ghost" id="g-demo-pong" title="Juego de ejemplo sin IA">🏓 Demo: Pong</button>
+          </div>
+          <div class="status" id="g-status">Escribe una idea (o elige una demo) y pulsa «Crear juego».</div>
+          <div class="hint">Con el plan gratuito la IA tarda unos segundos y tiene límite diario por IP. Las demos funcionan siempre.</div>
+
+          <div class="btn-row game-tools" id="g-tools" hidden>
+            <button class="btn btn-ghost" id="g-restart">🔄 Reiniciar</button>
+            <button class="btn btn-ghost" id="g-open">↗ Abrir en pestaña</button>
+            <button class="btn btn-ghost" id="g-code-btn">👁 Ver código</button>
+            <button class="btn btn-ghost" id="g-copy">📋 Copiar</button>
+            <button class="btn btn-primary" id="g-download">⬇ Descargar .html</button>
+          </div>
+          <pre class="code-view" id="g-code" hidden></pre>
+        </div>
+
+        <div class="panel play-panel">
+          <div class="play-frame-wrap">
+            <iframe id="g-frame" class="play-frame" sandbox="allow-scripts allow-pointer-lock allow-modals allow-forms" title="Juego generado"></iframe>
+            <div class="canvas-overlay" id="g-overlay">🎮 Tu juego aparecerá aquí</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IMÁGENES ============ -->
+    <section class="section" id="imagenes" hidden>
+      <div class="section-head">
+        <h2>🖼️ Generador de imágenes con IA</h2>
+        <p>Imágenes gratis al vuelo. Cada generación es única: cambia la semilla para otra variación.</p>
+      </div>
+
+      <div class="panel">
+        <label class="field">
+          <span>💡 Prompt</span>
+          <textarea id="i-prompt" rows="2" placeholder="Ej: un dragón de neón volando sobre una biblioteca infinita, iluminación épica"></textarea>
+        </label>
+        <div class="row">
+          <label class="field half">
+            <span>🎨 Estilo</span>
+            <select id="i-estilo">
+              <option value="">Sin estilo</option>
+              <option value="pixel art, 16-bit">👾 Pixel art</option>
+              <option value="anime style, cel shading">🌸 Anime</option>
+              <option value="fotorrealista, detalle extremo">📷 Fotorrealista</option>
+              <option value="acuarela ilustrada">🎨 Acuarela</option>
+              <option value="synthwave neón años 80">🕹️ Retro 80s</option>
+              <option value="cómic book, tinta">💥 Cómic</option>
+            </select>
+          </label>
+          <label class="field half">
+            <span>📐 Formato</span>
+            <select id="i-formato">
+              <option value="1024x576">16:9</option>
+              <option value="576x1024">9:16</option>
+              <option value="768x768">1:1</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field half">
+            <span>🎲 Semilla</span>
+            <div class="seed-row">
+              <input type="number" id="i-seed" value="42" min="0" max="999999999" />
+              <button class="btn btn-ghost" id="i-dice" title="Semilla aleatoria">🎲</button>
+            </div>
+          </label>
+          <div class="field half field-btn">
+            <button class="btn btn-primary" id="i-gen">🖼️ Generar imagen</button>
+          </div>
+        </div>
+        <div class="status" id="i-status">Escribe un prompt y pulsa «Generar imagen».</div>
+        <div class="gallery" id="i-gallery">
+          <div class="empty">Tu galería está vacía. Genera tu primera imagen.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAT ============ -->
+    <section class="section" id="chat" hidden>
+      <div class="section-head">
+        <h2>💬 Chat con IA gratis</h2>
+        <p>Habla con una IA sin registro. Límite diario del plan gratuito por IP (~100 mensajes).</p>
+      </div>
+      <div class="panel chat-panel">
+        <div class="chat-msgs" id="c-msgs">
+          <div class="msg ia"><div class="bubble">¡Hola! Soy tu asistente de <b>Gamer</b>. Pregúntame lo que quieras: ideas para vídeos, cómo hacer un juego, o lo que se te ocurra. 🎮</div></div>
+        </div>
+        <div class="chat-input-row">
+          <textarea id="c-input" rows="1" placeholder="Escribe un mensaje… (Enter para enviar)"></textarea>
+          <button class="btn btn-primary" id="c-send">Enviar</button>
+          <button class="btn btn-ghost" id="c-clear" title="Vaciar conversación">🗑️</button>
+        </div>
+        <div class="status" id="c-status"></div>
+      </div>
+    </section>
+
+    <!-- ============ DIRECTORIO ============ -->
+    <section class="section" id="directorio" hidden>
+      <div class="section-head">
+        <h2>📚 Las mejores IAs gratis de 2026</h2>
+        <p>Seleccionadas una a una con sus límites reales verificados en diciembre de 2026. Los planes gratuitos cambian a menudo: comprueba siempre en la web oficial.</p>
+      </div>
+
+      <div class="dir-tools">
+        <input type="search" id="d-search" placeholder="🔍 Buscar (ej: vídeo, suno, juegos…)" />
+        <div class="chips" id="d-cats">
+          <button class="chip active" data-cat="todo">Todo</button>
+          <button class="chip" data-cat="video">🎬 Vídeo</button>
+          <button class="chip" data-cat="juegos">🎮 Juegos</button>
+          <button class="chip" data-cat="imagenes">🖼️ Imágenes</button>
+          <button class="chip" data-cat="musica">🎵 Música</button>
+          <button class="chip" data-cat="texto">💬 Chat / texto</button>
+        </div>
+      </div>
+      <div class="dir-grid" id="d-grid"></div>
+      <p class="dir-foot" id="d-foot"></p>
+    </section>
+  </main>
+
+  <!-- ============ AJUSTES ============ -->
+  <div class="modal-back" id="modal" hidden>
+    <div class="modal">
+      <h3>⚙️ Ajustes — clave API opcional</h3>
+      <p>
+        La web funciona <b>sin clave</b> usando la API gratuita de Pollinations (límites por IP: ~1 imagen cada 45 s y
+        ~100 textos al día, encolados automáticamente).
+      </p>
+      <p>
+        Si quieres <b>más velocidad y sin esas esperas</b>, consigue una clave gratis en
+        <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener">enter.pollinations.ai/keys</a>
+        (créditos gratis por misiones) y pégala aquí. Se guarda solo en tu navegador.
+      </p>
+      <label class="field">
+        <span>Clave API (sk_…)</span>
+        <input type="password" id="m-key" placeholder="sk_…" autocomplete="off" />
+      </label>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="m-save">💾 Guardar</button>
+        <button class="btn btn-ghost" id="m-clear">🧹 Quitar clave</button>
+        <button class="btn btn-ghost" id="m-close">Cerrar</button>
+      </div>
+      <div class="status" id="m-status"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <footer class="footer">
+    <div>
+      <b>GAMER.ia</b> — estudio de IA gratis. Las generaciones usan la API pública de
+      <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations.AI</a> (gratuita, sin registro).
+      Los vídeos se procesan en tu navegador: nada se sube a servidores nuestros.
+    </div>
+    <div class="muted">Los límites de los planes gratuitos de terceros pueden cambiar · verificado dic 2026</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/directory.js"></script>
+</body>
+</html>
